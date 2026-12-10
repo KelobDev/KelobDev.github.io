@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KelobDev — Embedded Systems, Automation &amp; GameDev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #111622;
+      --bg-card: #151b28;
+      --bg-card-hover: #1b2232;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05), transparent 40%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 92px 0 72px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue);
+      color: #06101c;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: var(--bg-card-hover);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    /* Featured Project Card */
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .featured-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .status-completed {
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .status-wip {
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .status-dev {
+      color: var(--accent-purple);
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+    }
+
+    .project-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .highlights-list li::before {
+      content: "→";
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      margin-right: 8px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-blue);
+      transition: opacity 0.2s;
+    }
+
+    .project-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* Visual Placeholder Box */
+    .media-preview {
+      background: var(--bg-secondary);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      aspect-ratio: 16 / 11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .media-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* In Progress Grid */
+    .wip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .wip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .wip-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .wip-card .project-title {
+      font-size: 1.25rem;
+    }
+
+    /* Roadmap Mini Checklist */
+    .roadmap {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .roadmap-title {
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .roadmap-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .roadmap-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-done {
+      color: var(--accent-emerald);
+    }
+
+    .check-active {
+      color: var(--accent-amber);
+    }
+
+    .check-todo {
+      color: var(--text-muted);
+    }
+
+    /* Tech Stack Strip */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .wip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span>&gt;_</span> KelobDev</a>
+      <nav class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#in-progress">In Progress</a>
+        <a href="#stack">Tech Stack</a>
+      </nav>
+      <a href="https://github.com/KelobDev" target="_blank" rel="noopener" class="nav-cta">GitHub @KelobDev</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Embedded Systems • Custom PCB • Automation • GameDev
+        </div>
+        <h1>Building hardware from schematic to silicon, and interactive worlds in code.</h1>
+        <p>
+          Hi, I'm <strong>KelobDev</strong>, an Automation &amp; Control Engineering student (<em>Informatyczne Systemy Automatyki</em>) at Wrocław University of Science and Technology. I design custom PCBs in KiCad, develop resilient embedded firmware on Raspberry Pi &amp; microcontrollers, build games, and work as a freelance code reviewer &amp; debugger on Fiverr.
+        </p>
+        <div class="hero-actions">
+          <a href="#featured" class="btn-primary">Explore Projects</a>
+          <a href="https://github.com/KelobDev" target="_blank" rel="noopener" class="btn-secondary">View GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Completed Project -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">01 / Completed Deployment</div>
+          <h2 class="section-title">Featured Project</h2>
+          <p class="section-subtitle">End-to-end hardware and software implementation validated in real-world conditions.</p>
+        </div>
+
+        <article class="featured-card">
+          <div>
+            <span class="status-pill status-completed">● Completed &amp; Field-Tested</span>
+            <h3 class="project-title">Automated Plant Watering System (Raspberry Pi HAT)</h3>
+            <p class="project-desc">
+              Autonomous irrigation controller powered by a Raspberry Pi 4B and a custom-designed KiCad HAT PCB. Tracks soil moisture, ambient temperature, and tank water levels while protecting resistive probes against galvanic corrosion.
+            </p>
+            <ul class="highlights-list">
+              <li>Anti-corrosion pulsed probe sensing via <code>BC556</code> PNP high-side switch</li>
+              <li>Dual-path dryness detection: 16-bit <code>ADS1115</code> ADC + hardware <code>LM311P</code> comparator</li>
+              <li>Validated over a continuous <strong>71.5-hour test</strong> (4,230 logged telemetry records)</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tag">Raspberry Pi 4B</span>
+              <span class="tag">KiCad PCB</span>
+              <span class="tag">Python 3</span>
+              <span class="tag">ADS1115 / I2C</span>
+              <span class="tag">Analog Conditioning</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/KelobDev/Automated-watering-system-rpi" target="_blank" rel="noopener" class="project-link">
+                View Repository &amp; Docs →
+              </a>
+            </div>
+          </div>
+
+          <div class="media-preview">
+            <!-- Replace this placeholder with: <img src="assets/watering-hat.jpg" alt="Raspberry Pi Irrigation HAT" /> -->
+            <div>
+              <strong>[Project Photo / 3D HAT Render]</strong><br /><br />
+              Replace with <code>&lt;img src="assets/watering-hat.jpg"&gt;</code>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Work in Progress / R&D -->
+    <section id="in-progress" style="border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">02 / Active R&amp;D</div>
+          <h2 class="section-title">Projects in Progress</h2>
+          <p class="section-subtitle">Current hardware engineering and robotics prototypes.</p>
+        </div>
+
+        <div class="wip-grid">
+          <!-- Project 2: Hexapod Servo Controller -->
+          <article class="wip-card">
+            <div>
+              <span class="status-pill status-wip">◐ Hardware Design / Schematic</span>
+              <h3 class="project-title">Custom Multi-Channel Servo Controller (Hexapod)</h3>
+              <p class="project-desc">
+                Dedicated servo driver board designed from scratch to power and synchronize 18+ DOF actuators for an upcoming hexapod walking robot, handling high stall-current transients and clean logic isolation.
+              </p>
+
+              <div class="roadmap">
+                <div class="roadmap-title">Engineering Milestones</div>
+                <div class="roadmap-item"><span class="check-done">[✓]</span> Power budget &amp; component selection</div>
+                <div class="roadmap-item"><span class="check-active">[~]</span> Schematic capture &amp; electrical validation</div>
+                <div class="roadmap-item"><span class="check-todo">[ ]</span> Multi-layer PCB routing &amp; fabrication</div>
+                <div class="roadmap-item"><span class="check-todo">[ ]</span> Firmware PWM &amp; gait kinematics testing</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="tech-tags">
+                <span class="tag">KiCad</span>
+                <span class="tag">Robotics</span>
+                <span class="tag">PWM Control</span>
+                <span class="tag">Power Distribution</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/KelobDev" target="_blank" rel="noopener" class="project-link">
+                  Schematics &amp; Notes (Coming Soon) →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section id="stack" style="border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">03 / Capabilities</div>
+          <h2 class="section-title">Core Focus Areas</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Hardware &amp; PCB Design</h3>
+            <p>Schematic design, analog sensor conditioning, high-side switching, power regulation, and custom Raspberry Pi HATs in KiCad.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Embedded &amp; Control Systems</h3>
+            <p>Python &amp; C/C++ firmware, I2C/SPI/GPIO interfacing, signal filtering, automated telemetry logging, and industrial automation foundations.</p>
+          </div>
+          <div class="skill-box">
+            <h3>GameDev &amp; Code Review</h3>
+            <p>Gameplay programming, interactive mechanics, refactoring, and freelance debugging &amp; code optimization for clients on Fiverr.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 KelobDev. Built and hosted on GitHub Pages.</div>
+      <div class="footer-links">
+        <a href="https://github.com/KelobDev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/KelobDev/Automated-watering-system-rpi" target="_blank" rel="noopener">Irrigation HAT</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
